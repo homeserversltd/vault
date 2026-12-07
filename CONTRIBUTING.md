@@ -8,12 +8,12 @@ The Vault Management Suite provides enterprise-grade system administration tools
 - LUKS encrypted drive management
 - Systemd service integration
 - VPN network namespace isolation
-- Automated system initialization
-- Secure key management integration
+- Startup of enabled portal services
+- Credential retrieval for encrypted NAS drives
 
 **Security Impact**: These scripts manage encrypted storage and privileged system operations. Security issues could:
 - Expose encrypted data
-- Compromise system initialization
+- Disrupt NAS mounts or portal service startup
 - Allow privilege escalation
 - Affect service availability and integrity
 
@@ -261,7 +261,7 @@ Include in your PR:
 - Mounted LUKS encrypted device: SUCCESS
 - Unmounted cleanly: SUCCESS
 - Systemd service generated correctly: VERIFIED
-- Integration with keyman: VERIFIED
+- NAS credential retrieval: VERIFIED
 
 ### Error Handling Tests
 - Invalid device name: REJECTED with error
@@ -347,7 +347,7 @@ Any security implications? How were they addressed?
 [Use comprehensive testing template above]
 
 ## Backward Compatibility
-Does this affect existing installations? Migration needed?
+Does this change behavior on an existing appliance?
 
 ## Documentation Updates
 What documentation was updated or needs updating?
@@ -377,7 +377,7 @@ Infrastructure changes require thorough review and may take longer.
 
 ### Component Overview
 
-- **`init.sh`**: System initialization and service orchestration
+- **`init.sh`**: NAS mounting and startup of enabled portal services
 - **`mountDrive.sh`**: LUKS encrypted drive mounting with systemd integration
 - **`unmountDrive.sh`**: Safe drive unmounting and cleanup
 - **`exportNAS.sh`**: Secure key management integration
@@ -386,8 +386,7 @@ Infrastructure changes require thorough review and may take longer.
 
 ### Integration Points
 
-- **Keyman**: Secure credential retrieval for encrypted drives
-- **Systemd**: Service management and boot-time initialization
+- **Systemd**: Mount and service management
 - **LUKS**: Encrypted storage management
 - **Network namespaces**: VPN isolation for specific services
 
@@ -397,7 +396,7 @@ Infrastructure changes require thorough review and may take longer.
 - Minimize privilege duration
 - Secure temp file handling
 - Proper permission management (600/700 for sensitive files)
-- Integration with HOMESERVER keyman for credential management
+- Runtime credential retrieval for encrypted NAS drives
 
 ## Security Guidelines
 

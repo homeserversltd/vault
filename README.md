@@ -1,24 +1,14 @@
-# HOMESERVER vault payload
+# HOMESERVER vault scripts
 
-Payload authority for HOMESERVER files installed under `/vault/scripts`.
+The scripts under `/vault/scripts` manage NAS storage, start enabled portal
+services, and run Transmission through a VPN on HOMESERVER.
 
-The deployable side packs this repository. The target side unpacks it by moving/copying the payload into `/vault/scripts` after Keyman and sudoers are standing. This repository does not carry vault secrets and does not own the encrypted partition policy itself.
-
-## Placement in the HOMESERVER ladder
-
-1. Keyman stands first and creates/preserves the key hierarchy.
-2. sudoers stands next so privileged actuator policy is declared.
-3. Vault payload lands by copying this repository into `/vault/scripts`.
-4. Main `sbin` entries land on the system path.
-5. Systemd units, UDEV rules, network link files, and linker/user-local-lib follow as separate boundaries.
-
-## Encryption boundary found in the quarry
-
-The legacy bootstrap has two vault paths:
-
-- modern mode: `/vault` is expected to be preseed-configured and mounted or mountable by `homeserver-vault` partlabel;
-- legacy mode: `cryptsetup luksFormat /dev/disk/by-partlabel/homeserver-vault --key-file /root/key/skeleton.key`, open as `homeserver-vault_crypt`, `mkfs.ext4`, then mount `/vault`.
-
-The later finale/dev cleanup route rotated a LUKS vault from `HOMESERVER_DEPLOY_EPHEMERAL_KEY_2024` to `/root/key/skeleton.key`. That confirms vault encryption belongs in the vault Chrysalis module, with redacted receipts and Keyman skeleton authority, not inside this payload repo.
-
-See `manifest.json` for the exact contract and ordered consumers.
+- [`init.sh`](init.sh) checks that `/vault` is mounted, looks for the primary
+  and backup NAS drives, and starts the enabled portal services listed in the
+  appliance configuration.
+- [`mountDrive.sh`](mountDrive.sh), [`unmountDrive.sh`](unmountDrive.sh), and
+  [`closeNAS.sh`](closeNAS.sh) handle mounting and releasing NAS volumes,
+  including opening and closing LUKS mappings for encrypted drives.
+- [`transmission.py`](transmission.py) runs the Transmission daemon in a
+  dedicated network namespace using Private Internet Access (PIA). See
+  [Transmission and VPN on HOMESERVER](src/README.md) for its runtime behavior.

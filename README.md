@@ -1,41 +1,40 @@
-![Vault — Encrypted NAS storage and VPN-isolated services](assets/hero.png)
+> [!NOTE]
+> **Founders Edition (Legacy) — Superseded by Sovereign 3**
+>
+> This repository is part of the original **HOMESERVER Founders Edition** stack and has been superseded by **Sovereign 3**.
+>
+> **Current Sovereign 3 replacements:** [Keyman](https://github.com/HOMESERVERSLTD/keyman) (encrypted credential vault) and [Caduceus](https://github.com/HOMESERVERSLTD/caduceus) (unified control plane).
+> Learn more at **[arpaservers.com](https://arpaservers.com)**.
+
+![Vault — Encrypted partition and RAM-disk key exchange](assets/hero.png)
 
 # Vault
 
-**Encrypted NAS storage and VPN-isolated services for your HomeServer.** Vault holds the `/vault/scripts` utilities that unlock and mount LUKS-encrypted NAS drives, bring up your enabled portal services, and confine Transmission inside its own dedicated VPN network namespace.
+**Encrypted keys at rest, handed off to local scripts through a RAM disk.** Vault was the HOMESERVER Founders Edition take on a lightweight, zero-daemon secret store: two simple Linux primitives — an encrypted storage partition and a RAM-disk middleman — so scripts can fetch secrets when they need them without ever leaving plaintext keys sitting on disk or running a heavy external secret server.
 
-## Why Vault exists
+## Why Vault existed
 
-Plug an unencrypted USB drive into a home box and anyone who walks off with the disk has your files. Run a torrent daemon on the main network interface and one dropped VPN tunnel leaks your home IP.
+Running a full enterprise secret server on a small home box is overkill, while dropping plaintext passwords into config files defeats the point of owning your own machine.
 
-Vault keeps both boundaries explicit. Drives stay LUKS-encrypted at rest and are cleanly unmounted and closed on shutdown. Transmission runs inside its own isolated Linux network namespace backed by Private Internet Access (PIA), separated from the rest of your house traffic.
+Vault stripped the problem down to the two primitives you actually need: keep keys locked inside an encrypted partition at rest, play middleman through a RAM disk during key exchange, and wipe memory clean when the handoff is done.
 
 ## How it works
 
-![How Vault manages your drives: Unlock, Mount, Isolate, Close](assets/how-it-works.png)
+![How Vault exchanges a key: Store, Unlock, Hand off, Seal](assets/how-it-works.png)
 
-1. **Unlock** — Open LUKS-encrypted storage volumes cleanly.
-2. **Mount** — Attach primary and backup NAS drives and verify `/vault` is mounted before starting portal services.
-3. **Isolate** — Launch the Transmission daemon inside a dedicated VPN network namespace.
-4. **Close** — Unmount NAS volumes and close LUKS mappings cleanly on shutdown or drive release.
+1. **Store** — Keep sensitive keys and volumes on an encrypted storage partition.
+2. **Unlock** — Open the encrypted partition only for the window of the key exchange or mount.
+3. **Hand off** — Pass secrets to local scripts through an in-memory RAM disk instead of writing plaintext to disk.
+4. **Seal** — Clear transient memory and lock the encrypted partition cleanly when finished.
 
-## Key scripts
+## Part of the Sovereign 3 lineage
 
-- [`init.sh`](init.sh) — Confirms `/vault` is mounted, locates the primary and backup NAS drives, and starts the enabled portal services declared in the appliance configuration.
-- [`mountDrive.sh`](mountDrive.sh), [`unmountDrive.sh`](unmountDrive.sh), and [`closeNAS.sh`](closeNAS.sh) — Mount, unmount, and release NAS volumes, including opening and closing LUKS mappings for encrypted drives.
-- [`transmission.py`](transmission.py) — Runs Transmission inside an isolated VPN network namespace using Private Internet Access (PIA). See [Transmission and VPN on HOMESERVER](src/README.md) for runtime details.
+Vault is preserved for **Founders Edition** appliances. On **Sovereign 3**, credential custody and system orchestration moved to:
 
-## Part of the Sovereign 3
-
-Vault is part of the **Sovereign 3** appliance suite from **HOMESERVER LLC**:
-
+- **[Keyman](https://github.com/HOMESERVERSLTD/keyman)** — Local-only encrypted credential vault with zero cloud accounts
+- **[Caduceus](https://github.com/HOMESERVERSLTD/caduceus)** — One verified control plane across web, CLI, and desktop
 - **[Coronatio](https://github.com/HOMESERVERSLTD/coronatio)** — The Rust front-door portal for your house
 - **[Harmonia](https://github.com/HOMESERVERSLTD/harmonia)** — Self-healing updates for appliances you own
-- **[Caduceus](https://github.com/HOMESERVERSLTD/caduceus)** — One verified control plane across web, CLI, and desktop
-- **[Keyman](https://github.com/HOMESERVERSLTD/keyman)** — Local-only credential vault with zero cloud accounts
-- **[Noesis](https://github.com/HOMESERVERSLTD/noesis)** — Private AI workbench running on your own hardware
-- **[Rebis](https://github.com/HOMESERVERSLTD/rebis)** — Fail-closed network posture for appliances on the road
-- **[Linker](https://github.com/HOMESERVERSLTD/linker)** — Terminal hardlink manager for your NAS library
 
 Learn more at **[arpaservers.com](https://arpaservers.com)**.
 

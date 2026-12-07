@@ -68,8 +68,6 @@ We'll work with you on responsible disclosure and credit you appropriately.
 
 3. **Study the architecture**: Review README.md and existing scripts
 
-4. **Test environment**: Set up a VM or test system (never test on production!)
-
 ## Development Workflow
 
 ### 1. Create a Feature Branch
@@ -286,10 +284,9 @@ Include in your PR:
 - Lock files released properly: VERIFIED
 - No orphaned mount points: CONFIRMED
 
-### Test Environment
+### Appliance Context
 - OS: Debian 13 (Trixie)
 - HOMESERVER version: [version]
-- Test setup: VM with LUKS partitions
 - Services tested: [list services]
 
 ### Test Methodology

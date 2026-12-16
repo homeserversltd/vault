@@ -22,6 +22,17 @@ exportNAS.sh (vault)                    sbin key export, run by homeserver-nas-o
 exportServiceSuite.sh (vault)           sbin key export
 init.sh NAS half (vault)                sbin storage/vault/open attaches the NAS through the
                                           fixed units before it runs init.sh
+                                          (historical; superseded for Sovereign Three by the
+                                          post-unlock orchestration row below)
+init.sh (vault) / post-unlock           sbin storage/vault/open/unlock + Caduceus PID 2
+  orchestration                           continuities: vault-portals, nas, nas-backup,
+                                          calibre-upload, vpn
+transmission.py (vault)                 sbin transmission/*, transmissionVPN.service,
+                                          vpn-continuity
+src/ (vault)                           sbin transmission/*, transmissionVPN.service,
+                                          vpn-continuity
+teardown_standalone.py (vault)          sbin transmission/down / sbin transmission/*,
+                                          vpn-continuity
 
 Duplicated in August 2026 by a move, so the old root path came back 2026-10-08:
 factoryFallback.sh (sbin)               agathodaimon/appliance/report/factoryFallback.sh
@@ -29,4 +40,5 @@ setupNAS.sh (sbin)                      agathodaimon/storage/disk-doors/setupNAS
 safe-nas-sync.sh (sbin)                 agathodaimon/storage/backup/safe-nas-sync.sh
 homeserver-forgejo-migrate.py (sbin)    agathodaimon/storage/backup/homeserver-forgejo-migrate.py
 
-Not migrated yet: transmission.py, src/, teardown_standalone.py (vault).
+All Sovereign Three vault scripts are migrated. Legacy files remain intact here
+for deployed field HomeServers per pali:workflow-legacy-field-fleet-keeps-its-old-tech-law.

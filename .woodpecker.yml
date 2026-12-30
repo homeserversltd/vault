@@ -11,9 +11,12 @@ steps:
     environment:
       FORGEJO_TOKEN:
         from_secret: FORGEJO_TOKEN
+      CI_CONTROL_URL:
+        from_secret: CI_CONTROL_URL
     commands:
+      - : "$${CI_CONTROL_URL:?CI_CONTROL_URL is required}"
       - apk add --no-cache git
       - >-
-        python3 -c "import urllib.request; data=urllib.request.urlopen('http://192.168.123.1:7100/v1/trust/ca-bundle', timeout=30).read(); assert data, 'empty house CA bundle'; open('/tmp/house-ca.pem', 'wb').write(data)"
+        python3 -c "import os, urllib.request; url=os.environ['CI_CONTROL_URL'].rstrip('/') + '/v1/trust/ca-bundle'; data=urllib.request.urlopen(url, timeout=30).read(); assert data, 'empty house CA bundle'; open('/tmp/house-ca.pem', 'wb').write(data)"
       - export SSL_CERT_FILE=/tmp/house-ca.pem
       - python3 ci/release_publish.py
